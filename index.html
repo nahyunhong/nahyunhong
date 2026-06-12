@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>홍나현 - 역사 탐구자의 기록</title>
+    <style>
+        /* ============================================
+           1. CSS 초기화 및 기본 설정
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* 색상 정의 */
+            --primary-green: #2d5a4a;      /* 딥 녹차색 */
+            --light-green: #3d7a5a;        /* 밝은 녹차색 */
+            --cream-white: #f5f1e8;        /* 크림 화이트 */
+            --dark-text: #2b2b2b;          /* 어두운 텍스트 */
+            --gold-accent: #d4af37;        /* 골드 포인트 */
+            --light-gold: #e8d4a0;         /* 밝은 골드 */
+            --shadow-light: rgba(45, 90, 74, 0.1);
+            --shadow-medium: rgba(45, 90, 74, 0.2);
+            --shadow-dark: rgba(45, 90, 74, 0.3);
+            
+            /* 타이포그래피 */
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-display: Georgia, 'Times New Roman', serif;
+            
+            /* 간격 */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 3rem;
+            --spacing-xl: 4rem;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--cream-white);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           2. 배경 효과 (입자, 떠다니는 빛)
+           ============================================ */
+        .particle-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, var(--light-gold) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .particle:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 50%;
+            right: 5%;
+            animation-delay: 3s;
+        }
+
+        .particle:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 6s;
+        }
+
+        .particle:nth-child(4) {
+            width: 120px;
+            height: 120px;
+            top: 30%;
+            right: 20%;
+            animation-delay: 9s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px);
+            }
+            25% {
+                transform: translateY(-30px) translateX(30px);
+            }
+            50% {
+                transform: translateY(-60px) translateX(-20px);
+            }
+            75% {
+                transform: translateY(-30px) translateX(40px);
+            }
+        }
+
+        /* ============================================
+           3. 메인 컨테이너 및 레이아웃
+           ============================================ */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        section {
+            padding: var(--spacing-xl) var(--spacing-md);
+            position: relative;
+        }
+
+        /* ============================================
+           4. Hero Section 스타일
+           ============================================ */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            color: var(--cream-white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            margin-bottom: var(--spacing-lg);
+            font-weight: 300;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        /* 타이핑 애니메이션 */
+        .typing-effect {
+            display: inline-block;
+            min-height: 1.5em;
+            border-right: 3px solid var(--gold-accent);
+            padding-right: 5px;
+            animation: typing-blink 0.7s step-end infinite;
+        }
+
+        @keyframes typing-blink {
+            0%, 49% {
+                border-right-color: var(--gold-accent);
+            }
+            50%, 100% {
+                border-right-color: transparent;
+            }
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: var(--spacing-lg);
+            padding: var(--spacing-sm) var(--spacing-lg);
+            background: var(--cream-white);
+            color: var(--primary-green);
+            border: 2px solid var(--cream-white);
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .hero-button:hover {
+            background: transparent;
+            color: var(--cream-white);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ============================================
+           5. 공용 카드 스타일 (Glassmorphism)
+           ============================================ */
+        .card {
+            background: rgba(245, 241, 232, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            padding: var(--spacing-lg);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 8px 32px var(--shadow-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px var(--shadow-medium);
+            background: rgba(245, 241, 232, 0.9);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        /* ============================================
+           6. Section 제목 스타일
+           ============================================ */
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--primary-green);
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--light-green);
+            margin-bottom: var(--spacing-lg);
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        /* ============================================
+           7. About Me Section
+           ============================================ */
+        #about {
+            background: linear-gradient(180deg, var(--cream-white) 0%, rgba(61, 122, 90, 0.05) 100%);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .info-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .info-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+            box-shadow: 0 10px 30px var(--shadow-medium);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover .info-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 40px var(--shadow-dark);
+        }
+
+        .info-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--primary-green);
+        }
+
+        .info-content {
+            color: var(--dark-text);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           8. Profile Card (메인 자기소개)
+           ============================================ */
+        .profile-card {
+            background: rgba(245, 241, 232, 0.8);
+            backdrop-filter: blur(15px);
+            border: 2px solid var(--gold-accent);
+            border-radius: 25px;
+            padding: var(--spacing-lg);
+            max-width: 600px;
+            margin: var(--spacing-lg) auto;
+            text-align: center;
+            box-shadow: 0 15px 50px var(--shadow-medium);
+        }
+
+        .profile-name {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: var(--spacing-sm);
+            font-weight: 700;
+        }
+
+        .profile-quote {
+            font-size: 1.2rem;
+            color: var(--light-green);
+            font-style: italic;
+            margin: var(--spacing-md) 0;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .profile-separator {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+            margin: var(--spacing-md) auto;
+            border-radius: 2px;
+        }
+
+        /* ============================================
+           9. Skills Section
+           ============================================ */
+        #skills {
+            background: linear-gradient(180deg, rgba(61, 122, 90, 0.05) 0%, var(--cream-white) 100%);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .skill-card {
+            position: relative;
+        }
+
+        .skill-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(45, 90, 74, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-green) 0%, var(--light-gold) 100%);
+            border-radius: 10px;
+            width: 0%;
+            animation: fillProgress 1.5s ease-out forwards;
+        }
+
+        @keyframes fillProgress {
+            from {
+                width: 0%;
+            }
+            to {
+                width: var(--progress-value, 85%);
+            }
+        }
+
+        .skill-description {
+            font-size: 0.9rem;
+            color: var(--dark-text);
+            opacity: 0.8;
+        }
+
+        /* ============================================
+           10. Favorites Section
+           ============================================ */
+        #favorites {
+            background: linear-gradient(180deg, var(--cream-white) 0%, rgba(61, 122, 90, 0.05) 100%);
+        }
+
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .favorite-item {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .favorite-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .favorite-item:hover::before {
+            opacity: 0.05;
+        }
+
+        .favorite-icon {
+            font-size: 3.5rem;
+            margin-bottom: var(--spacing-md);
+            transition: all 0.3s ease;
+        }
+
+        .favorite-item:hover .favorite-icon {
+            transform: scale(1.2) rotate(-10deg);
+        }
+
+        .favorite-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary-green);
+            text-align: center;
+        }
+
+        .favorite-description {
+            font-size: 0.85rem;
+            color: var(--dark-text);
+            margin-top: var(--spacing-sm);
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        /* ============================================
+           11. Timeline Section
+           ============================================ */
+        #timeline {
+            background: linear-gradient(180deg, rgba(61, 122, 90, 0.05) 0%, var(--cream-white) 100%);
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: var(--spacing-lg) auto;
+            padding: var(--spacing-lg) 0;
+        }
+
+        /* 중앙 라인 */
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-green) 0%, var(--gold-accent) 50%, var(--primary-green) 100%);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            margin-bottom: var(--spacing-xl);
+            position: relative;
+            opacity: 0;
+            animation: fadeInTimeline 0.6s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInTimeline {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 홀수 항목은 왼쪽, 짝수는 오른쪽 */
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+            margin-right: calc(50% + var(--spacing-md));
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: calc(50% + var(--spacing-md));
+            margin-right: 0;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--cream-white);
+            border: 4px solid var(--gold-accent);
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 0 0 8px var(--primary-green);
+        }
+
+        .timeline-content {
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-content {
+            transform: scale(1.05);
+        }
+
+        .timeline-year {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold-accent);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .timeline-description {
+            color: var(--dark-text);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            opacity: 0.85;
+        }
+
+        /* ============================================
+           12. Quote Section
+           ============================================ */
+        #quote {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .quote-mark {
+            font-size: 5rem;
+            color: var(--light-gold);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .quote-text {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            color: var(--cream-white);
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: var(--spacing-lg);
+            letter-spacing: 0.5px;
+        }
+
+        .quote-author {
+            color: var(--light-gold);
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ============================================
+           13. Footer
+           ============================================ */
+        footer {
+            background: var(--primary-green);
+            color: var(--cream-white);
+            text-align: center;
+            padding: var(--spacing-lg) var(--spacing-md);
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer a {
+            color: var(--gold-accent);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ============================================
+           14. 스크롤 애니메이션
+           ============================================ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           15. 반응형 디자인
+           ============================================ */
+        @media (max-width: 768px) {
+            :root {
+                --spacing-xl: 2.5rem;
+                --spacing-lg: 2rem;
+            }
+
+            section {
+                padding: var(--spacing-lg) var(--spacing-md);
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .favorites-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* 타임라인 모바일 버전 */
+            .timeline-container::before {
+                left: 20px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 80px;
+                margin-right: 0;
+                text-align: left;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .profile-name {
+                font-size: 1.8rem;
+            }
+
+            .quote-text {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-button {
+                padding: var(--spacing-sm) var(--spacing-md);
+                font-size: 0.9rem;
+            }
+
+            .card {
+                padding: var(--spacing-md);
+            }
+
+            .info-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+
+            .favorites-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                padding: var(--spacing-md);
+            }
+        }
+
+        /* ============================================
+           16. 스크롤바 커스터마이징
+           ============================================ */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--cream-white);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary-green) 0%, var(--gold-accent) 100%);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-green);
+        }
+
+        /* ============================================
+           17. 추가 유틸리티 애니메이션
+           ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         배경 입자 효과
+         ============================================ -->
+    <div class="particle-background">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- ============================================
+         Hero Section - 시작 화면
+         ============================================ -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">홍나현</h1>
+                <p class="hero-subtitle">
+                    <span class="typing-effect"></span>
+                </p>
+                <a href="#about" class="hero-button">자세히 알아보기</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         About Me Section - 자기소개
+         ============================================ -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title fade-in">About Me</h2>
+            <p class="section-subtitle fade-in">역사 탐구자로서의 나를 소개합니다</p>
+
+            <!-- 프로필 카드 -->
+            <div class="profile-card fade-in">
+                <div class="profile-name">홍나현</div>
+                <div class="profile-separator"></div>
+                <div class="profile-quote">
+                    "역사책은 읽고, 야구는 보고, 인생은 물 흐르듯."
+                </div>
+                <p style="font-size: 0.95rem; color: var(--dark-text); margin-top: var(--spacing-md);">
+                    현대사에 관심 있는 학생입니다. 역사 인물의 회고록과 증언록을 읽으며 과거를 통해 미래를 배우고 있습니다. 
+                    자연스럽고 편안한 삶을 추구하며, 사학과 진학을 꿈꾸고 있습니다.
+                </p>
+            </div>
+
+            <!-- 정보 카드 그리드 -->
+            <div class="about-grid">
+                <div class="card info-card fade-in">
+                    <div class="info-icon">📚</div>
+                    <div class="info-title">관심 분야</div>
+                    <div class="info-content">현대사</div>
+                </div>
+
+                <div class="card info-card fade-in">
+                    <div class="info-icon">✍️</div>
+                    <div class="info-title">취미</div>
+                    <div class="info-content">회고록 및 증언록 읽기</div>
+                </div>
+
+                <div class="card info-card fade-in">
+                    <div class="info-icon">⚾</div>
+                    <div class="info-title">좋아하는 것</div>
+                    <div class="info-content">야구 경기 보기</div>
+                </div>
+
+                <div class="card info-card fade-in">
+                    <div class="info-icon">💪</div>
+                    <div class="info-title">잘하는 것</div>
+                    <div class="info-content">운동, 체육 활동</div>
+                </div>
+
+                <div class="card info-card fade-in">
+                    <div class="info-icon">🎯</div>
+                    <div class="info-title">꿈</div>
+                    <div class="info-content">사학과 진학</div>
+                </div>
+
+                <div class="card info-card fade-in">
+                    <div class="info-icon">🏛️</div>
+                    <div class="info-title">목표</div>
+                    <div class="info-content">도서관 방문 및 기록 탐구</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Skills Section - 능력 및 특징
+         ============================================ -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title fade-in">My Qualities</h2>
+            <p class="section-subtitle fade-in">나의 주요 역량과 특징</p>
+
+            <div class="skills-grid">
+                <div class="card skill-card fade-in">
+                    <div class="skill-name">운동 능력</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="--progress-value: 90%;"></div>
+                    </div>
+                    <div class="skill-description">
+                        체육 활동에서 뛰어난 능력을 보이며, 활동적이고 건강한 생활을 유지합니다.
+                    </div>
+                </div>
+
+                <div class="card skill-card fade-in">
+                    <div class="skill-name">탐구력</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="--progress-value: 95%;"></div>
+                    </div>
+                    <div class="skill-description">
+                        역사와 인물에 대한 깊이 있는 관심으로 지속적인 학습과 탐구를 이어갑니다.
+                    </div>
+                </div>
+
+                <div class="card skill-card fade-in">
+                    <div class="skill-name">꾸준함</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="--progress-value: 92%;"></div>
+                    </div>
+                    <div class="skill-description">
+                        목표를 향해 끊임없이 나아가는 성향으로, 장기적인 목표 달성에 강합니다.
+                    </div>
+                </div>
+
+                <div class="card skill-card fade-in">
+                    <div class="skill-name">소통 능력</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="--progress-value: 88%;"></div>
+                    </div>
+                    <div class="skill-description">
+                        자연스럽고 편안한 분위기를 만드는 능력으로 사람들과의 관계를 잘 형성합니다.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Favorites Section - 취향
+         ============================================ -->
+    <section id="favorites">
+        <div class="container">
+            <h2 class="section-title fade-in">My Favorites</h2>
+            <p class="section-subtitle fade-in">나를 행복하게 만드는 것들</p>
+
+            <div class="favorites-grid">
+                <div class="card favorite-item fade-in">
+                    <div class="favorite-icon">⚾</div>
+                    <div class="favorite-title">야구</div>
+                    <div class="favorite-description">
+                        경기의 순수함과 전략을 담다
+                    </div>
+                </div>
+
+                <div class="card favorite-item fade-in">
+                    <div class="favorite-icon">📖</div>
+                    <div class="favorite-title">역사서</div>
+                    <div class="favorite-description">
+                        과거를 통해 미래를 배우다
+                    </div>
+                </div>
+
+                <div class="card favorite-item fade-in">
+                    <div class="favorite-icon">🏛️</div>
+                    <div class="favorite-title">도서관</div>
+                    <div class="favorite-description">
+                        지식의 보고를 탐험하다
+                    </div>
+                </div>
+
+                <div class="card favorite-item fade-in">
+                    <div class="favorite-icon">🗂️</div>
+                    <div class="favorite-title">기록물</div>
+                    <div class="favorite-description">
+                        역사의 증거를 수집하다
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Timeline Section - 성장 기록
+         ============================================ -->
+    <section id="timeline">
+        <div class="container">
+            <h2 class="section-title fade-in">My History</h2>
+            <p class="section-subtitle fade-in">역사 탐구자로서의 성장 과정</p>
+
+            <div class="timeline-container">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content card">
+                        <div class="timeline-year">초등학교</div>
+                        <div class="timeline-title">역사와의 첫 만남</div>
+                        <div class="timeline-description">
+                            학교 수업을 통해 역사에 처음 관심을 가지게 되고, 과거의 이야기들에 빠져들기 시작합니다.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content card">
+                        <div class="timeline-year">중학교</div>
+                        <div class="timeline-title">현대사 탐구 시작</div>
+                        <div class="timeline-description">
+                            현대사에 깊은 관심을 가지며, 역사 인물의 회고록과 증언록을 읽기 시작합니다.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content card">
+                        <div class="timeline-year">고등학교</div>
+                        <div class="timeline-title">지속적인 탐독</div>
+                        <div class="timeline-description">
+                            다양한 역사 자료와 인물 기록을 독서하며 역사적 안목을 넓혀갑니다.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content card">
+                        <div class="timeline-year">미래</div>
+                        <div class="timeline-title">사학과 진학 & 도서관 탐방</div>
+                        <div class="timeline-description">
+                            박정희기념도서관, 김영삼도서관 등을 방문하며 역사 기록을 직접 탐구하고, 사학 전문가로 성장합니다.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Quote Section - 명언
+         ============================================ -->
+    <section id="quote">
+        <div class="container">
+            <div class="quote-container fade-in">
+                <div class="quote-mark">"</div>
+                <p class="quote-text">
+                    역사책은 읽고,<br>
+                    야구는 보고,<br>
+                    인생은 물 흐르듯.
+                </p>
+                <p class="quote-author">— 홍나현</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Footer
+         ============================================ -->
+    <footer>
+        <div class="container">
+            <p>
+                © 2024 홍나현. Made with 
+                <span style="color: var(--light-gold);">❤️</span> 
+                AI & Imagination.
+            </p>
+            <p style="margin-top: var(--spacing-sm); font-size: 0.85rem; opacity: 0.8;">
+                "과거를 알면 미래가 보인다" — 역사를 통해 배우는 삶
+            </p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         JavaScript - 상호작용 및 애니메이션
+         ============================================ -->
+    <script>
+        // ============================================
+        // 1. 타이핑 애니메이션
+        // ============================================
+        /**
+         * 타이핑 효과를 구현하는 함수
+         * 주어진 텍스트를 한 글자씩 입력하는 효과를 만듭니다.
+         */
+        function typeText(element, text, speed = 50) {
+            let index = 0;
+            element.textContent = '';
+
+            function type() {
+                if (index < text.length) {
+                    element.textContent += text[index];
+                    index++;
+                    setTimeout(type, speed);
+                }
+            }
+
+            type();
+        }
+
+        // Hero 섹션 로드 시 타이핑 시작
+        document.addEventListener('DOMContentLoaded', function() {
+            const typingElement = document.querySelector('.typing-effect');
+            const heroText = '"역사책은 읽고, 야구는 보고, 인생은 물 흐르듯."';
+            
+            // 약간의 지연 후 타이핑 시작 (시각적 효과)
+            setTimeout(() => {
+                typeText(typingElement, heroText, 60);
+            }, 500);
+        });
+
+        // ============================================
+        // 2. 스크롤 감지 애니메이션
+        // ============================================
+        /**
+         * 요소가 뷰포트에 들어올 때 애니메이션을 트리거하는 함수
+         * Intersection Observer API를 사용하여 성능을 최적화합니다.
+         */
+        function initScrollAnimations() {
+            // Intersection Observer 옵션
+            const observerOptions = {
+                threshold: 0.1,           // 요소의 10%가 보일 때 트리거
+                rootMargin: '0px 0px -50px 0px' // 아래쪽 여유
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    // 요소가 뷰포트에 들어오면
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        // 관찰 중지 (한 번만 애니메이션)
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // 모든 .fade-in 요소에 옵저버 적용
+            document.querySelectorAll('.fade-in').forEach(element => {
+                observer.observe(element);
+            });
+        }
+
+        // 페이지 로드 후 스크롤 애니메이션 시작
+        document.addEventListener('DOMContentLoaded', initScrollAnimations);
+
+        // ============================================
+        // 3. 부드러운 스크롤
+        // ============================================
+        /**
+         * 앵커 링크 클릭 시 부드럽게 스크롤하는 함수
+         * 이미 html { scroll-behavior: smooth; }로 설정되어 있으나,
+         * 추가 기능을 위해 이벤트 리스너 추가
+         */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                // 유효한 섹션 링크인지 확인
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    
+                    // 약간의 옵셋으로 스크롤
+                    const target = document.querySelector(href);
+                    const offset = 0;
+                    const targetPosition = target.offsetTop - offset;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ============================================
+        // 4. 프로그레스 바 애니메이션 트리거
+        // ============================================
+        /**
+         * 스킬 카드가 보일 때 프로그레스 바 애니메이션 시작
+         */
+        function triggerProgressBars() {
+            const skillSection = document.getElementById('skills');
+            
+            if (skillSection) {
+                const observerOptions = {
+                    threshold: 0.3
+                };
+
+                const observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            // 모든 프로그레스 바에 애니메이션 시작
+                            document.querySelectorAll('.progress-fill').forEach(bar => {
+                                bar.style.animation = 'fillProgress 1.5s ease-out forwards';
+                            });
+                            observer.unobserve(skillSection);
+                        }
+                    });
+                }, observerOptions);
+
+                observer.observe(skillSection);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', triggerProgressBars);
+
+        // ============================================
+        // 5. 마우스 호버 효과 향상
+        // ============================================
+        /**
+         * 카드 호버 시 동적 그림자 효과 추가
+         */
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mousemove', function(e) {
+                // 마우스 위치 계산 (선택사항 - 기본은 CSS로만 처리)
+            });
+
+            card.addEventListener('mouseleave', function() {
+                // 리셋
+            });
+        });
+
+        // ============================================
+        // 6. 스크롤 위치에 따른 입자 효과
+        // ============================================
+        /**
+         * 페이지 스크롤 시 배경 입자 움직임
+         */
+        function handleScroll() {
+            const scrollPosition = window.scrollY;
+            
+            const particles = document.querySelectorAll('.particle');
+            particles.forEach((particle, index) => {
+                const parallax = scrollPosition * (0.1 + index * 0.05);
+                particle.style.transform = `translateY(${parallax}px)`;
+            });
+        }
+
+        let lastScrollTime = 0;
+        window.addEventListener('scroll', function() {
+            const currentTime = Date.now();
+            if (currentTime - lastScrollTime > 16) {
+                handleScroll();
+                lastScrollTime = currentTime;
+            }
+        }, { passive: true });
+
+        // ============================================
+        // 7. 키보드 네비게이션
+        // ============================================
+        /**
+         * 화살표 키로 섹션 이동
+         */
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowDown') {
+                window.scrollBy({
+                    top: window.innerHeight / 2,
+                    behavior: 'smooth'
+                });
+            }
+            if (e.key === 'ArrowUp') {
+                window.scrollBy({
+                    top: -window.innerHeight / 2,
+                    behavior: 'smooth'
+                });
+            }
+        });
+
+        // ============================================
+        // 8. 페이지 로드 완료
+        // ============================================
+        /**
+         * 모든 애니메이션과 인터랙션 초기화
+         */
+        window.addEventListener('load', function() {
+            console.log('🎭 홍나현의 역사 탐구 포트폴리오 로드 완료!');
+            console.log('📚 "역사책은 읽고, 야구는 보고, 인생은 물 흐르듯."');
+        });
+
+        // ============================================
+        // 9. 모바일 터치 최적화
+        // ============================================
+        /**
+         * 모바일 환경에서의 터치 인터랙션
+         */
+        if ('ontouchstart' in window) {
+            document.querySelectorAll('.card, .info-card, .favorite-item').forEach(element => {
+                element.addEventListener('touchstart', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                element.addEventListener('touchend', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        }
+
+        // ============================================
+        // 10. 시간 기반 테마 조정
+        // ============================================
+        /**
+         * 현재 시간에 따른 색감 미세 조정
+         */
+        function adjustThemeByTime() {
+            const hour = new Date().getHours();
+            if (hour >= 18 || hour < 6) {
+                document.documentElement.style.setProperty('--cream-white', '#f0ebe0');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', adjustThemeByTime);
+
+    </script>
+</body>
+</html>
